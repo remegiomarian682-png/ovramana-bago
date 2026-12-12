@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter as Router, Navigate, Outlet, Route, Routes, useNavigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route} from 'react-router-dom';
+import {Outlet, useNavigate } from 'react-router-dom';
 import './App.css';
 import AddAssignment from './components/AddAssignment';
 import Conflicts from './components/Conflicts';
 import Deadline from './components/Deadline';
-import Notification from './components/Notification';
 import Profile from './components/Profile';
 import Sidebar from './components/Sidebar';
 import Home from './pages/Home';
-import Login from './pages/Login';
 import Logout from './pages/Logout';
-import Register from './pages/Register';
-import Reports from './pages/Reports';
+import Reports from './components/Reports';
+import Front from './pages/Front';
+
+
 
 function readTasks() {
   try {
@@ -41,13 +42,12 @@ function LoginPage() {
   const [message, setMessage] = useState('');
 
   return (
-    <main className="auth-page">
-      <Login
-        submitLogin={() => setMessage('Sign-in is not connected to an authentication service yet.')}
-        onRegister={() => navigate('/register')}
-        message={message}
-      />
-    </main>
+    <Front
+      mode="login"
+      submitLogin={() => setMessage('Sign-in is not connected to an authentication service yet.')}
+      onRegister={() => navigate('/register')}
+      message={message}
+    />
   );
 }
 
@@ -56,13 +56,12 @@ function RegisterPage() {
   const [message, setMessage] = useState('');
 
   return (
-    <main className="auth-page">
-      <Register
-        onSubmit={() => setMessage('Registration is not connected to an authentication service yet.')}
-        onLogin={() => navigate('/login')}
-        message={message}
-      />
-    </main>
+    <Front
+      mode="register"
+      onSubmit={() => setMessage('Registration is not connected to an authentication service yet.')}
+      onLogin={() => navigate('/login')}
+      message={message}
+    />
   );
 }
 
@@ -86,12 +85,34 @@ function LogoutPage() {
 
 function ConflictsPage({ tasks }) {
   const navigate = useNavigate();
-  return <Conflicts tasks={tasks} onNavigateToTask={() => navigate('/add')} />;
+
+  function openTask(taskId) {
+    const task = tasks.find(item => String(item.id) === String(taskId));
+    navigate('/add', {
+      state: {
+        taskId,
+        selectedDate: task?.date || '',
+      },
+    });
+  }
+
+  return <Conflicts tasks={tasks} onNavigateToTask={openTask} />;
 }
 
 function DeadlinePage({ tasks }) {
   const navigate = useNavigate();
-  return <Deadline tasks={tasks} onNavigateToTask={() => navigate('/add')} />;
+
+  function openTask(taskId) {
+    const task = tasks.find(item => String(item.id) === String(taskId));
+    navigate('/add', {
+      state: {
+        taskId,
+        selectedDate: task?.date || '',
+      },
+    });
+  }
+
+  return <Deadline tasks={tasks} onNavigateToTask={openTask} />;
 }
 
 function AppShell() {
@@ -143,13 +164,21 @@ function App() {
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/logout" element={<LogoutPage />} />
         <Route path="/" element={<AppShell />}>
-        <Route path="/" element={<Home {...homeProps} />} />
-        <Route path="alerts" element={<DeadlinePage tasks={tasks} />} />
-        <Route path="conflicts" element={<ConflictsPage tasks={tasks} />} />
-        <Route path="notifications" element={<Notification />} />
-        <Route path="profile" element={<Profile />} />
-        <Route path="/add" element={<AddAssignment onAdd={addTask} />} />
-        <Route path="/reports" element={<Reports tasks={tasks} />} />
+          <Route path="/" element={<Home {...homeProps} />} />
+          <Route path="/deadline" element={<DeadlinePage tasks={tasks} />} />
+          <Route path="Profile" element={<Profile tasks={tasks} />} />
+          <Route
+            path="add"
+            element={
+              <AddAssignment
+                tasks={tasks}
+                onAdd={addTask}
+                onDelete={deleteTask}
+                onComplete={toggleTask}
+              />
+            }
+          />
+          <Route path="/reports" element={<Reports tasks={tasks} />} />
         </Route>
       </Routes>
     </Router>
