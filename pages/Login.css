@@ -1,0 +1,51 @@
+.ngilo-user {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: #f4f6f8;
+}
+
+.user-login {
+    width: min(100%, 380px);
+    padding: 32px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.user-login h2 {
+    margin-top: 0;
+}
+
+.user-login form {
+    display: grid;
+    gap: 10px;
+}
+
+.user-login input {
+    padding: 10px 12px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+}
+
+.user-btn,
+.back {
+    cursor: pointer;
+}
+
+.user-btn {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: #1f5f46;
+    color: #fff;
+}
+
+.back {
+    margin-top: 20px;
+    border: 0;
+    background: transparent;
+    color: #1f5f46;
+}
