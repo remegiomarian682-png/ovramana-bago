@@ -1,0 +1,129 @@
+
+.home-page {
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.home-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.home-title h2 {
+    font-size: 26px;
+    margin: 0 0 5px;
+    color: #f5f4f4;
+}
+
+.home-title p {
+    color: #d4d0d0;
+    margin: 0;
+    font-size: 14px;
+}
+
+.home-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.notification-button,
+.add-assignment-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+}
+
+.notification-button {
+    background: #eeeefe;
+    color: #4b49ac;
+}
+
+.notification-button:hover {
+    background: #deddfb;
+    transform: translateY(-2px);
+}
+
+.add-assignment-button {
+    background: #4b49ac;
+    color: white;
+}
+
+.add-assignment-button:hover {
+    background: #39378f;
+    transform: translateY(-2px);
+}
+
+.notification-button:focus-visible,
+.add-assignment-button:focus-visible {
+    outline: 3px solid #00a2ff;
+    outline-offset: 3px;
+}
+
+.button-icon {
+    font-size: 19px;
+}
+
+.notification-count {
+    background: #e53935;
+    color: white;
+    border-radius: 50%;
+    min-width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    padding: 0 4px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+    .home-page {
+        padding: 12px;
+    }
+
+    .home-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .home-buttons {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .notification-button,
+    .add-assignment-button {
+        flex: 1;
+        min-width: 0;
+        padding: 11px 8px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    .home-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .notification-button,
+    .add-assignment-button {
+        width: 100%;
+    }
+}

@@ -1,0 +1,449 @@
+
+.progress-section {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px;
+    color: #1e293b;
+    font-family: Arial, sans-serif;
+}
+
+/* PAGE HEADING */
+
+.progress-heading {
+    margin-bottom: 25px;
+}
+
+.progress-heading h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.progress-heading p {
+    color: #64748b;
+    margin: 0;
+}
+
+/* SUMMARY CARDS */
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.summary-card {
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    background: white;
+}
+
+.summary-card p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.summary-card h2 {
+    font-size: 30px;
+    margin: 12px 0 0;
+}
+
+.total-card h2 {
+    color: #2563eb;
+}
+
+.completed-card h2 {
+    color: #16a34a;
+}
+
+.pending-card h2 {
+    color: #d97706;
+}
+
+/* CONFLICTS AND DEADLINE DASHBOARD */
+
+.report-dashboard {
+    margin-bottom: 30px;
+}
+
+.report-dashboard-heading {
+    margin-bottom: 15px;
+}
+
+.report-dashboard-heading h3 {
+    margin: 0 0 6px;
+}
+
+.report-dashboard-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.report-dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.report-dashboard-card {
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: white;
+}
+
+.report-dashboard-card p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.report-dashboard-card h2 {
+    margin: 10px 0 6px;
+    font-size: 28px;
+}
+
+.report-dashboard-card small {
+    color: #64748b;
+}
+
+.conflict-dashboard-card h2 {
+    color: #dc2626;
+}
+
+.overdue-dashboard-card h2 {
+    color: #b91c1c;
+}
+
+.upcoming-dashboard-card h2 {
+    color: #ea580c;
+}
+
+.missing-dashboard-card h2 {
+    color: #64748b;
+}
+
+.report-dashboard-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.report-detail-card {
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: white;
+}
+
+.report-detail-card > h3 {
+    margin-top: 0;
+}
+
+.report-deadline-group {
+    margin-top: 18px;
+}
+
+.report-deadline-group h4 {
+    margin: 0 0 10px;
+}
+
+.report-detail-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.report-detail-row p {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.report-detail-row ul {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-left: 18px;
+    color: #475569;
+    font-size: 12px;
+}
+
+.report-detail-badge {
+    align-self: start;
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.conflict-badge {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.overdue-badge {
+    background: #fecaca;
+    color: #7f1d1d;
+}
+
+.upcoming-badge {
+    background: #ffedd5;
+    color: #9a3412;
+}
+
+.missing-badge {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.report-empty-message {
+    color: #64748b;
+}
+
+/* OVERALL PROGRESS */
+
+.overall-progress-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 30px;
+}
+
+.overall-progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.overall-progress-heading h3 {
+    margin: 0 0 8px;
+}
+
+.overall-progress-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.overall-progress-heading h2 {
+    color: #2563eb;
+    font-size: 28px;
+}
+
+/* PROGRESS BAR */
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #2563eb;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.completed-fill {
+    background: #16a34a;
+}
+
+.pending-fill {
+    background: #f59e0b;
+}
+
+.overall-progress-card > p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* ASSIGNMENT PROGRESS */
+
+.task-progress-section > h3 {
+    margin-bottom: 18px;
+    font-size: 21px;
+}
+
+.task-progress-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* INDIVIDUAL TASK CARD */
+
+.task-progress-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+    transition: 0.2s ease;
+}
+
+.task-progress-card:hover {
+    border-color: #93c5fd;
+    transform: translateY(-3px);
+}
+
+.task-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.task-card-top h3 {
+    font-size: 17px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.task-status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.completed-status {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.pending-status {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.task-description {
+    color: #64748b;
+    font-size: 13px;
+    margin: 12px 0 18px;
+    overflow-wrap: anywhere;
+}
+
+/* PRIORITY */
+
+.task-priority {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.task-priority p,
+.task-deadline p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+.priority-badge {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.high-priority {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.normal-priority {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.low-priority {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* DEADLINE */
+
+.task-deadline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 15px;
+}
+
+.task-deadline h4 {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* INDIVIDUAL PROGRESS */
+
+.individual-progress {
+    margin-top: 18px;
+}
+
+.individual-progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.individual-progress-heading p {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* EMPTY MESSAGE */
+
+.empty-progress {
+    grid-column: 1 / -1;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 35px;
+    text-align: center;
+}
+
+.empty-progress p {
+    color: #64748b;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .progress-section {
+        padding: 15px;
+    }
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .report-dashboard-cards,
+    .report-dashboard-details {
+        grid-template-columns: 1fr;
+    }
+
+    .task-progress-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .overall-progress-heading h2 {
+        font-size: 23px;
+    }
+
+}
